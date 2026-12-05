@@ -1,5 +1,5 @@
-/* pos-lite-v5：有 Background Sync 時，關頁後仍可把快照送到後端。Safari 沒有這個 API，註冊會被略過。 */
-const C='pos-lite-v5';const F=['./','index.html','lite.css','lite.js','core.js','config.js','manifest.json','icon.svg'];
+/* pos-lite-v6：有 Background Sync 時，關頁後仍可把快照送到後端。Safari 沒有這個 API，註冊會被略過。 */
+const C='pos-lite-v6';const F=['./','index.html','lite.css','lite.js','core.js','config.js','manifest.json','icon.svg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('pos-lite')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 /* 先回快取（秒開），背景更新 */
